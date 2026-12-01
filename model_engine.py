@@ -18,7 +18,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import TimeSeriesSplit
 
-log = logging.getLogger("annam.model")
+log = logging.getLogger("recon.model")
 
 MIN_TRAIN_ROWS = 100
 
