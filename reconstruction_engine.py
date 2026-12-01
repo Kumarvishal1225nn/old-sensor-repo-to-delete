@@ -28,7 +28,7 @@ import feature_engineering as fe
 import model_engine
 import neighbor_engine as nbr
 
-log = logging.getLogger("annam.reconstruct")
+log = logging.getLogger("recon.reconstruct")
 
 
 # ──────────────────────────────────────────────────────────────────────────────
