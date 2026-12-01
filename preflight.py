@@ -19,7 +19,7 @@ from botocore.exceptions import ClientError
 
 import config
 
-log = logging.getLogger("annam.preflight")
+log = logging.getLogger("recon.preflight")
 
 
 class PreflightError(RuntimeError):
