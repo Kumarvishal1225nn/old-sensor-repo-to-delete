@@ -41,11 +41,11 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
-logging.getLogger("annam.dynamo").setLevel(logging.WARNING)
-logging.getLogger("annam.reconstruct").setLevel(logging.WARNING)
-logging.getLogger("annam.model").setLevel(logging.WARNING)
-logging.getLogger("annam.neighbor").setLevel(logging.WARNING)
-log = logging.getLogger("annam.main")
+logging.getLogger("recon.dynamo").setLevel(logging.WARNING)
+logging.getLogger("recon.reconstruct").setLevel(logging.WARNING)
+logging.getLogger("recon.model").setLevel(logging.WARNING)
+logging.getLogger("recon.neighbor").setLevel(logging.WARNING)
+log = logging.getLogger("recon.main")
 
 
 def _split_key(device_key: str):
@@ -115,7 +115,7 @@ def reconstruct_one(device_key: str, dry_run: bool = False) -> dict:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Reconstruct Annam sensor gaps in place.")
+    ap = argparse.ArgumentParser(description="Reconstruct sensor gaps in place.")
     ap.add_argument("--limit", type=int, default=None,
                     help="Process only the first N sensors (smoke test).")
     ap.add_argument("--keys", nargs="*", default=None,
