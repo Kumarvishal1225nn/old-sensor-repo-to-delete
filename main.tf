@@ -1,4 +1,4 @@
-# main.tf — Production-ready weekly-batch infra for the Annam reconstruction job.
+# main.tf — Production-ready weekly-batch infra for the reconstruction job.
 #
 # Architecture:
 #   EventBridge Scheduler (weekly cron) -> ONE Fargate task (main.py)
@@ -35,10 +35,10 @@ terraform {
   # Recommended for team use: uncomment and point at your state bucket so state
   # is shared and locked. Safe to leave commented for a single-operator deploy.
   # backend "s3" {
-  #   bucket         = "annam-terraform-state"
-  #   key            = "annam-recon/terraform.tfstate"
+  #   bucket         = "iot-recon-terraform-state"
+  #   key            = "iot-recon/terraform.tfstate"
   #   region         = "ap-south-1"
-  #   dynamodb_table = "annam-terraform-locks"
+  #   dynamodb_table = "iot-recon-terraform-locks"
   # }
 }
 
@@ -49,7 +49,7 @@ provider "aws" {
 locals {
   region     = "ap-south-1"            # REPLACE if your tables live elsewhere
   account_id = "REPLACE_ACCOUNT_ID"    # REPLACE: your 12-digit AWS account id
-  project    = "annam-recon"
+  project    = "iot-recon"
 
   # ── REPLACE these before apply ───────────────────────────────────────────
   # A subnet + security group with a working egress path to DynamoDB.
@@ -67,7 +67,7 @@ locals {
 
   # Optional: SNS topic ARN to notify on task failure. Leave "" to skip wiring
   # an alarm action (the alarm is still created and visible in CloudWatch).
-  alarm_sns_topic_arn = "" # e.g. "arn:aws:sns:ap-south-1:ACCOUNT:annam-alerts"
+  alarm_sns_topic_arn = "" # e.g. "arn:aws:sns:ap-south-1:ACCOUNT:iot-recon-alerts"
   # ──────────────────────────────────────────────────────────────────────────
 
   image_tag = "latest"
@@ -322,7 +322,7 @@ resource "aws_cloudwatch_log_metric_filter" "batch_all_failed" {
   pattern = "\"Batch done\" \"0 ok\""
   metric_transformation {
     name      = "BatchAllFailed"
-    namespace = "Annam/Recon"
+    namespace = "IoT/Recon"
     value     = "1"
   }
 }
@@ -332,12 +332,12 @@ resource "aws_cloudwatch_metric_alarm" "batch_all_failed" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   metric_name         = aws_cloudwatch_log_metric_filter.batch_all_failed.metric_transformation[0].name
-  namespace           = "Annam/Recon"
+  namespace           = "IoT/Recon"
   period              = 86400
   statistic           = "Sum"
   threshold           = 1
   treat_missing_data  = "notBreaching"
-  alarm_description   = "Annam reconstruction batch run had zero successful sensors."
+  alarm_description   = "Reconstruction batch run had zero successful sensors."
   alarm_actions       = local.alarm_sns_topic_arn == "" ? [] : [local.alarm_sns_topic_arn]
 }
 
