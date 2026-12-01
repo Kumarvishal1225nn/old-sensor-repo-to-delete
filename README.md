@@ -1,6 +1,6 @@
 # IoT Sensor Gap Reconstruction on AWS
 
-A production pipeline that **detects and reconstructs missing timestamps** in weather-station IoT data across **~143 sensors**, writing the recovered readings back into DynamoDB. It was built during my data engineering internship at **Annam AI**.
+A production pipeline that **detects and reconstructs missing timestamps** in weather-station IoT data across **~143 sensors**, writing the recovered readings back into DynamoDB. It was built during my data engineering internship.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue) ![AWS](https://img.shields.io/badge/AWS-Fargate%20%7C%20DynamoDB%20%7C%20EventBridge-orange) ![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC) ![ML](https://img.shields.io/badge/ML-LightGBM%20%7C%20RandomForest%20%7C%20XGBoost-green)
 
