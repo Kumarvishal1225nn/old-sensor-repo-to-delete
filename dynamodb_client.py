@@ -1,5 +1,5 @@
 """
-dynamodb_client.py — All DynamoDB access for the Annam reconstruction pipeline.
+dynamodb_client.py — All DynamoDB access for the reconstruction pipeline.
 
 Responsibilities:
   * Resolve a sensor's table from its MQTT topic.
@@ -28,7 +28,7 @@ from boto3.dynamodb.conditions import Key
 
 import config
 
-log = logging.getLogger("annam.dynamo")
+log = logging.getLogger("recon.dynamo")
 
 # Adaptive retry mode backs off automatically on throttling
 # (ProvisionedThroughputExceeded) and transient network errors. max_attempts
