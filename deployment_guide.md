@@ -1,6 +1,6 @@
-# Annam IoT Gap Reconstruction — Deployment Guide
+# IoT Gap Reconstruction — Deployment Guide
 
-This package detects and reconstructs missing timestamps in Annam weather-station
+This package detects and reconstructs missing timestamps in weather-station
 sensor data and writes the reconstructed rows **back into the same DynamoDB
 table** they came from. There is **no S3 output, no separate output table, and
 no CSV files** — the source table is the single source of truth.
@@ -169,7 +169,7 @@ terraform output -raw manual_run_command   # copy-paste & run
 Tail logs:
 
 ```bash
-aws logs tail /ecs/annam-recon --follow --region ap-south-1
+aws logs tail /ecs/iot-recon --follow --region ap-south-1
 ```
 
 Verify the inserts on one sensor:
@@ -192,9 +192,9 @@ action needed. Adjust `schedule_expression` in `main.tf` to change cadence.
 
 ## Operations
 
-- **Logs**: `/ecs/annam-recon`, one summary line per sensor plus a final batch
+- **Logs**: `/ecs/iot-recon`, one summary line per sensor plus a final batch
   summary (`N ok, M no_data, K failed; T rows inserted total`).
-- **Failure alarm**: `annam-recon-all-failed` fires only if *every* sensor failed
+- **Failure alarm**: `iot-recon-all-failed` fires only if *every* sensor failed
   in a run. For partial failures, grep the per-sensor `FAILED` lines.
 - **Re-runs are always safe**: insert-if-absent means a re-run (manual or via the
   scheduler's retry policy) never duplicates or overwrites rows.
