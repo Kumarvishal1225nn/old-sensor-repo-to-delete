@@ -1,4 +1,4 @@
-# Dockerfile — Annam reconstruction worker (ONE task reconstructs ALL sensors).
+# Dockerfile — Reconstruction worker (ONE task reconstructs ALL sensors).
 #
 # A single weekly Fargate task runs main.py, which loops over every sensor in
 # one process. The image pull and the heavy library imports (lightgbm /
