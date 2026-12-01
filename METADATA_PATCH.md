@@ -223,8 +223,8 @@ TEST RESULTS (against real results__5_.csv + neighbor.csv via moto DynamoDB)
 reconstructed rows: 16
 metadata NULL occurrences: 0           (requirement: never NULL — PASS)
 rows with reconstructed telemetry: 16  (telemetry IS reconstructed — PASS)
-Latitude  distinct values: 1 -> 31.972    (copied, not interpolated — PASS)
-Longitude distinct values: 1 -> 75.2761   (copied, not interpolated — PASS)
-IMEINumber distinct values: 1 -> 868651069501360  (no .0 corruption — PASS)
+Latitude  distinct values: 1 (copied value)   (copied, not interpolated — PASS)
+Longitude distinct values: 1 (copied value)  (copied, not interpolated — PASS)
+IMEINumber distinct values: 1 (copied value) (no .0 corruption — PASS)
 Idempotency (re-run inserts 0): PASS
 Preflight: PASS
