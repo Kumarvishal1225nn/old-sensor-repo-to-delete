@@ -1,11 +1,11 @@
 """
-config.py — All editable settings for the Annam IoT gap-reconstruction pipeline.
+config.py — All editable settings for the IoT gap-reconstruction pipeline.
 
 This build writes reconstructed rows BACK INTO THE SAME DynamoDB table that the
 original readings came from. There is no S3 output, no separate output table,
 and no CSV files. The source table is the single source of truth.
 
-Everything that depends on Annam's specific AWS setup lives here. Change values
+Everything that depends on the specific AWS setup lives here. Change values
 in this file; you should not need to edit the logic modules.
 """
 
@@ -28,8 +28,8 @@ TOPIC_TO_TABLE = {
     "WS/SSMet_1225/":  "WS_SSMet_1225_Data",
     "WS/SSMet_0126/":  "WS_SSMet_0126_Data",
     "WS/SSMet_0226/":  "WS_SSMet_0226_Data",
-    "WS/Annam_0426/":  "WS_Annam_0426_Data",
-    "WS/Annam_0526/":  "WS_Annam_0526_Data",
+    "WS/Site_0426/":  "WS_Site_0426_Data",
+    "WS/Site_0526/":  "WS_Site_0526_Data",
     "WS/Polytechnic/": "WS_Badbar_Polytechnic_Data",
     "WS/Campus/":      "WS_Campus_Data",
     "IIT/WS/IOT/":     "WS_IOT_Data",
@@ -49,7 +49,7 @@ DEFAULT_DATA_TABLE = os.environ.get("DEFAULT_DATA_TABLE", "WS_SSMet_Data")
 # Every supported table (used only for validation / documentation).
 ALL_TABLES = [
     "WS_SSMet_1225_Data", "WS_SSMet_0126_Data", "WS_SSMet_0226_Data",
-    "WS_Annam_0426_Data", "WS_Annam_0526_Data", "WS_Badbar_Polytechnic_Data",
+    "WS_Site_0426_Data", "WS_Site_0526_Data", "WS_Badbar_Polytechnic_Data",
     "WS_Campus_Data", "WS_IOT_Data", "WS_Mysuru_Data", "WS_SSMet_NARL_Data",
     "WS_SSMet_KJSCE_Data", "WS_SSMet_Data", "WS_SVPU_Data", "WS_KARGIL_Data",
     "WS_Vanix_Data", "Awadh_IIT_Bombay_Data",
@@ -76,7 +76,7 @@ TS_FORMAT = "%Y-%m-%d %H:%M:%S"
 # IMEI_PICK="most_temperature" to auto-pick the unit that actually reports
 # CurrentTemperature most often; set IMEI_FILTER to pin one explicitly.
 IMEI_ATTR = "IMEINumber"
-IMEI_FILTER = os.environ.get("IMEI_FILTER")          # e.g. "868651069501360"
+IMEI_FILTER = os.environ.get("IMEI_FILTER")          # e.g. "<IMEI_NUMBER>"
 IMEI_PICK = os.environ.get("IMEI_PICK", "most_temperature")  # "most_temperature" | None
 
 # ──────────────────────────────────────────────────────────────────────────────
