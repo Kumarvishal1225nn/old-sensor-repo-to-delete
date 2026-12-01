@@ -24,7 +24,7 @@ import pandas as pd
 
 import config
 
-log = logging.getLogger("annam.neighbor")
+log = logging.getLogger("recon.neighbor")
 
 
 def align_neighbor(neighbor_df: pd.DataFrame, timeline: pd.DatetimeIndex,
